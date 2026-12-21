@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ข้อสอบจำลอง ชุดที่ 2 (ยาก) เคมี ว30235</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F4B; --navy-2:#1C3570; --mag:#D10F58; --ok:#08774B; --bad:#C2321F; --amber:#E59A00;
+  --paper:#F4F6FA; --line:#DDE2EC; --ink:#1B2233; --muted:#5D6678;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Thai","Sukhumvit Set","Thonburi",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;font-size:17px}
+sub,sup{line-height:0;font-size:.72em}
+.nuc{display:inline-block;text-align:right;line-height:1;vertical-align:-.32em;margin-right:1px}
+.nuc>span{display:block;font-size:.64em;line-height:1.05}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{background:var(--navy);color:#fff;padding:40px 0 30px}
+header h1{margin:0 0 4px;font-size:clamp(26px,5vw,36px);line-height:1.3}
+header p{margin:0;color:#C9D3EA}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 14px;font-size:14px}
+.chip b{display:block;font-size:19px;color:#FFB3CD}
+
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(11,31,75,.06)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.prog{flex:1;min-width:160px}
+.prog small{color:var(--muted)}
+.track{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:3px}
+.track i{display:block;height:100%;width:0;background:var(--mag);transition:width .25s}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;color:var(--navy);min-width:74px;text-align:right}
+.timer.low{color:var(--bad)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);padding:7px 14px;font-weight:600}
+button.primary{background:var(--navy);color:#fff}
+button.ghost{border-color:var(--line);color:var(--muted)}
+button:focus-visible,label:focus-within{outline:3px solid #8FB3FF;outline-offset:2px}
+
+section{margin:30px 0}
+h2{font-size:24px;color:var(--navy);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 .tag{background:var(--navy);color:#fff;border-radius:8px;padding:2px 10px;font-size:15px}
+.hint{color:var(--muted);margin:0 0 14px}
+
+/* data box */
+.data{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:15px}
+.data summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.data table{border-collapse:collapse;margin-top:8px}
+.data td{padding:3px 14px 3px 0}
+
+/* questions */
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;scroll-margin-top:80px}
+.q .head{display:flex;gap:10px;align-items:flex-start}
+.q .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--paper);color:var(--navy);font-weight:700;display:grid;place-items:center;font-size:15px}
+.q .text{flex:1}
+.q .topic{font-size:12.5px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0 42px}
+@media (max-width:620px){.opts{grid-template-columns:1fr;margin-left:0}}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover{border-color:#9AA6C2}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #9AA6C2;display:grid;place-items:center;font-weight:600;font-size:14px}
+.opt.sel{border-color:var(--navy);background:#EEF2FB}
+.opt.sel .l{background:var(--navy);border-color:var(--navy);color:#fff}
+.done .opt{cursor:default}
+.done .opt.right{border-color:var(--ok);background:#E7F4EE}
+.done .opt.right .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.done .opt.wrong{border-color:var(--bad);background:#FBEDEB}
+.done .opt.wrong .l{background:var(--bad);border-color:var(--bad);color:#fff}
+.q.ok{border-left:5px solid var(--ok)}
+.q.no{border-left:5px solid var(--bad)}
+.explain{display:none;margin:12px 0 0 42px;background:var(--paper);border-radius:10px;padding:10px 14px;font-size:15.5px}
+.done .explain{display:block}
+.explain b{color:var(--ok)}
+
+.submit{display:flex;gap:10px;justify-content:center;margin:22px 0;flex-wrap:wrap}
+.submit button{padding:11px 22px;font-size:17px}
+
+/* result */
+#result{display:none;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:20px 22px}
+#result.show{display:block}
+.score{display:flex;gap:24px;flex-wrap:wrap;align-items:baseline}
+.score .big{font-size:44px;font-weight:700;color:var(--navy);line-height:1}
+.score .big span{font-size:20px;color:var(--muted)}
+.topics{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.topics th,.topics td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.topics td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;min-width:80px}
+.meter i{display:block;height:100%}
+
+/* written */
+.w{background:#fff;border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.w .t{background:var(--navy);color:#fff;padding:9px 18px;display:flex;justify-content:space-between;font-weight:600}
+.w .b{padding:14px 18px}
+textarea{width:100%;min-height:120px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;margin-top:8px}
+textarea:focus{outline:none;border-color:var(--navy)}
+details.sol{margin-top:10px}
+details.sol summary{cursor:pointer;color:var(--ok);font-weight:600}
+details.sol .in{background:#E7F4EE;border-radius:10px;padding:10px 14px;margin-top:8px}
+.fill{border-collapse:collapse;width:100%;font-size:15px;margin-top:6px}
+.fill th,.fill td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.fill input{width:100%;font:inherit;font-size:15px;border:none;background:transparent;padding:2px}
+.fill input:focus{outline:2px solid #8FB3FF}
+
+footer{color:var(--muted);font-size:14px;padding:20px 0 40px;text-align:center}
+footer a{color:var(--navy)}
+</style>
+<style>
+.nav{margin-top:10px;font-size:14px}
+.nav a{color:#FFB3CD}
+.part{margin:12px 0 0;padding:10px 0 0;border-top:1px dashed var(--line)}
+.part:first-of-type{border-top:none;padding-top:0}
+.part .ask{margin-bottom:6px}
+.field{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.field input[type=text],.field select{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;min-width:160px;background:#fff}
+.field input:focus,.field select:focus{outline:none;border-color:var(--navy)}
+.field .unit{color:var(--muted)}
+.mark{font-weight:700;font-size:15px}
+.mark.ok{color:var(--ok)} .mark.no{color:var(--bad)}
+.field.ok input,.field.ok select{border-color:var(--ok);background:#E7F4EE}
+.field.no input,.field.no select{border-color:var(--bad);background:#FBEDEB}
+.shape td{vertical-align:middle}
+.shape select{min-width:0;width:100%;font-size:15px}
+.shape input{width:70px!important;min-width:0!important}
+.wscore{font-weight:600;color:var(--navy)}
+.tip{font-size:14px;color:var(--muted)}
+.sumcard{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:18px 22px;display:none}
+.sumcard.show{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>ข้อสอบจำลอง ชุดที่ 2 (ระดับยาก)</h1>
+    <p>เคมี ว30235 · ม.6/1 · ผังเดียวกับข้อสอบจริง · ตัวเลขออกแบบให้คิดมือได้ในห้องสอบ</p>
+    <div class="chips">
+      <div class="chip">ปรนัย<b>25 ข้อ</b></div>
+      <div class="chip">อัตนัย (กรอกคำตอบ)<b>5 ข้อ</b></div>
+      <div class="chip">เวลา<b>90 นาที</b></div>
+      <div class="chip">คะแนนเต็ม<b>32</b></div>
+    </div>
+    <div class="nav">ชุดอื่น: <a href="./">ชุดที่ 1 (พื้นฐาน)</a></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="prog"><small id="progText">ตอบแล้ว 0 / 25 ข้อ</small><div class="track"><i id="progBar"></i></div></div>
+    <div class="timer" id="timer">90:00</div>
+    <button id="timerBtn" type="button">เริ่มจับเวลา</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <details class="data" open>
+      <summary>ข้อมูลที่ใช้คำนวณ (มวลอะตอมและค่าคงที่)</summary>
+      <table>
+        <tr><td>H = 1</td><td>C = 12</td><td>N = 14</td><td>O = 16</td><td>F = 19</td><td>Na = 23</td></tr>
+        <tr><td>Mg = 24</td><td>Al = 27</td><td>S = 32</td><td>Cl = 35.5</td><td>K = 39</td><td>Fe = 56</td></tr>
+      </table>
+      <p style="margin:8px 0 0">เลขอาโวกาโดร = 6.02 × 10<sup>23</sup> · แก๊ส 1 mol ที่ STP = 22.4 dm<sup>3</sup> · R = 0.0821 dm<sup>3</sup>·atm/(mol·K) · K<sub>b</sub> ของน้ำ = 0.51 °C·kg/mol</p>
+    </details>
+  </section>
+
+  <section id="mcq">
+    <h2><span class="tag">ตอนที่ 1</span> ปรนัย 25 ข้อ (20 คะแนน)</h2>
+    <p class="hint">เลือกคำตอบที่ถูกที่สุดเพียงคำตอบเดียว · ทุกข้อคิดเลขด้วยมือได้ ไม่ต้องใช้เครื่องคิดเลข</p>
+    <div id="qlist"></div>
+  </section>
+
+  <section id="written">
+    <h2><span class="tag">ตอนที่ 2</span> อัตนัย 5 ข้อ (12 คะแนน)</h2>
+    <p class="hint">กรอกคำตอบสุดท้ายในช่อง ระบบจะตรวจให้ (ยอมให้คลาดเคลื่อนจากการปัดเศษได้ไม่เกิน 2%) · เลขยกกำลังพิมพ์ได้ทั้ง <code>7.22e23</code> และ <code>7.22x10^23</code> · เขียนวิธีทำในช่องด้านล่างหรือในกระดาษ</p>
+    <div id="wlist"></div>
+  </section>
+
+  <div class="submit">
+    <button class="primary" id="submitBtn" type="button">ส่งคำตอบและตรวจทั้งฉบับ</button>
+    <button class="ghost" id="resetBtn" type="button">ล้างคำตอบทั้งหมด</button>
+  </div>
+  <div id="result" class="sumcard" aria-live="polite"></div>
+
+</main>
+
+<footer>โจทย์แต่งใหม่ตามแนวข้อสอบ ไม่ใช่ข้อสอบจริง · <a href="./">กลับไปชุดที่ 1</a></footer>
+
+<script>
+const N = (a,z,s) => `<span class="nuc"><span>${a}</span><span>${z}</span></span>${s}`;
+const TOPICS = ["อนุภาคในสัญลักษณ์นิวเคลียร์","การจัดเรียงอิเล็กตรอน","ขนาดไอออนและ IE","รูปร่างโมเลกุล ขั้ว พันธะไฮโดรเจน","การละลาย บอร์น–ฮาเบอร์","สมการนิวเคลียร์","โมล อนุภาค ปริมาตรแก๊ส","จุดเดือดสารละลาย","แก๊ส การแพร่","อัตราการเกิดปฏิกิริยา"];
+
+const Q = [
+ {t:0,q:`ไอออน X<sup>3+</sup> มีอิเล็กตรอน 23 ตัว และมีนิวตรอนมากกว่าโปรตอน 4 ตัว เลขมวลของ X เป็นเท่าใด`,o:[`52`,`56`,`59`,`53`],a:1,
+  e:`X<sup>3+</sup> เสียอิเล็กตรอนไป 3 ตัว → p = 23 + 3 = 26 · n = 26 + 4 = 30 · เลขมวล = 26 + 30 = 56`},
+ {t:1,q:`ธาตุ A (อะตอมเป็นกลาง สถานะพื้น) มีอิเล็กตรอนอยู่ในระดับพลังงานย่อย p รวมทั้งหมด 13 ตัว ข้อใดถูกต้องเกี่ยวกับ A`,o:[`คาบ 4 หมู่ 3B`,`คาบ 3 หมู่ 7A`,`คาบ 4 หมู่ 3A มีอิเล็กตรอนเดี่ยว 3 ตัว`,`คาบ 4 หมู่ 3A มีอิเล็กตรอนเดี่ยว 1 ตัว`],a:3,
+  e:`p รวม 13 = 2p<sup>6</sup> + 3p<sup>6</sup> + 4p<sup>1</sup> → A = [Ar] 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>1</sup> (Z = 31) → คาบ 4, ชั้นนอก s<sup>2</sup>p<sup>1</sup> = หมู่ 3A, 4p<sup>1</sup> มีอิเล็กตรอนเดี่ยว 1 ตัว`},
+ {t:1,q:`ไอออน M<sup>2+</sup> มีการจัดเรียงอิเล็กตรอนเป็น [Ar] 3d<sup>7</sup> เลขอะตอมของ M และจำนวนอิเล็กตรอนเดี่ยวของ M<sup>3+</sup> คือข้อใด`,o:[`25 และ 5`,`27 และ 3`,`27 และ 4`,`29 และ 4`],a:2,
+  e:`M<sup>2+</sup> มี e = 18 + 7 = 25 → Z = 25 + 2 = 27 · M<sup>3+</sup> = [Ar] 3d<sup>6</sup> → ใส่ทีละตัว 5 กล่องแล้วเติมคู่ 1 → อิเล็กตรอนเดี่ยว 4 ตัว`},
+ {t:2,q:`ข้อใดเรียงพลังงานไอออไนเซชันลำดับที่ 1 (IE<sub>1</sub>) จาก<strong>มากไปน้อย</strong>ได้ถูกต้อง`,o:[`P > Si > Mg > Al`,`P > Si > Al > Mg`,`Mg > Al > Si > P`,`Si > P > Mg > Al`],a:0,
+  e:`ในคาบ 3 IE<sub>1</sub> เพิ่มจากซ้ายไปขวา แต่ Al ต่ำกว่า Mg (Al ต้องดึง e จาก 3p ซึ่งพลังงานสูงกว่า 3s) → P (1012) > Si (786) > Mg (738) > Al (578)`},
+ {t:2,q:`ข้อใด<strong>ทุกคู่</strong>เป็นไปตามเงื่อนไข "ไอออนตัวหน้ามีขนาดเล็กกว่าตัวหลัง"`,o:[`K<sup>+</sup> < Na<sup>+</sup> · Al<sup>3+</sup> < Mg<sup>2+</sup> · F<sup>−</sup> < O<sup>2−</sup>`,`Mg<sup>2+</sup> < Al<sup>3+</sup> · Cl<sup>−</sup> < S<sup>2−</sup> · Na<sup>+</sup> < K<sup>+</sup>`,`Na<sup>+</sup> < F<sup>−</sup> · Mg<sup>2+</sup> < Na<sup>+</sup> · Cl<sup>−</sup> < S<sup>2−</sup>`,`Ca<sup>2+</sup> < K<sup>+</sup> · S<sup>2−</sup> < Cl<sup>−</sup> · Li<sup>+</sup> < Na<sup>+</sup>`],a:2,
+  e:`ก ผิดที่ K<sup>+</sup> (อยู่คาบ 4) ใหญ่กว่า Na<sup>+</sup> · ข ผิดที่ Al<sup>3+</sup> (โปรตอนมากกว่า) เล็กกว่า Mg<sup>2+</sup> · ง ผิดที่ S<sup>2−</sup> ใหญ่กว่า Cl<sup>−</sup> · ค ถูกทุกคู่: e เท่ากันตัวที่โปรตอนมากกว่าเล็กกว่า`},
+ {t:3,q:`ไอออน ICl<sub>4</sub><sup>−</sup> มีรูปร่างแบบใด`,o:[`สี่เหลี่ยมแบนราบ`,`ทรงสี่หน้า`,`ทรงกระดานหก`,`พีระมิดฐานสี่เหลี่ยม`],a:0,
+  e:`คู่โดดเดี่ยวของ I = (7 − 4 + 1) ÷ 2 = 2 → คู่พันธะ 4 คู่โดดเดี่ยว 2 → สี่เหลี่ยมแบนราบ (อย่าลืมบวกประจุ −1 เป็น +1)`},
+ {t:3,q:`สปีชีส์ใดมีมุมพันธะ<strong>เล็กที่สุด</strong>`,o:[`BF<sub>3</sub>`,`NH<sub>4</sub><sup>+</sup>`,`NH<sub>3</sub>`,`NH<sub>2</sub><sup>−</sup>`],a:3,
+  e:`NH<sub>2</sub><sup>−</sup>: (5 − 2 + 1) ÷ 2 = 2 คู่โดดเดี่ยว → มุมงอ ≈ 104.5° · NH<sub>3</sub> มี 1 คู่ (107°) · NH<sub>4</sub><sup>+</sup> ไม่มี (109.5°) · BF<sub>3</sub> 120°`},
+ {t:3,q:`จากสารต่อไปนี้ CO<sub>2</sub>, SO<sub>2</sub>, BF<sub>3</sub>, NF<sub>3</sub>, CH<sub>2</sub>Cl<sub>2</sub>, XeF<sub>2</sub>, SF<sub>4</sub>, PCl<sub>5</sub> มีโมเลกุล<strong>มีขั้ว</strong>กี่ชนิด`,o:[`3`,`4`,`5`,`6`],a:1,
+  e:`มีขั้ว: SO<sub>2</sub> (มุมงอ), NF<sub>3</sub> (พีระมิด), CH<sub>2</sub>Cl<sub>2</sub> (อะตอมที่เกาะไม่เหมือนกัน), SF<sub>4</sub> (กระดานหก) = 4 ชนิด · ไม่มีขั้ว: CO<sub>2</sub>, BF<sub>3</sub>, XeF<sub>2</sub>, PCl<sub>5</sub>`},
+ {t:3,q:`คู่สารใด เมื่อผสมกันเกิดพันธะไฮโดรเจน<strong>ระหว่างโมเลกุลต่างชนิด</strong>ได้ แต่สารตัวหนึ่งในคู่นั้นเกิดพันธะไฮโดรเจนระหว่างโมเลกุลของตัวเองไม่ได้`,o:[`CH<sub>4</sub> กับ H<sub>2</sub>O`,`CH<sub>3</sub>CH<sub>3</sub> กับ NH<sub>3</sub>`,`CH<sub>3</sub>OCH<sub>3</sub> กับ H<sub>2</sub>O`,`HF กับ H<sub>2</sub>O`],a:2,
+  e:`CH<sub>3</sub>OCH<sub>3</sub> ไม่มี H ต่อกับ O จึงสร้างพันธะไฮโดรเจนกันเองไม่ได้ แต่ O ของมันรับ H จากน้ำได้ · CH<sub>4</sub>, CH<sub>3</sub>CH<sub>3</sub> ไม่มี N/O/F จึงไม่เกิดกับใครเลย · HF กับ H<sub>2</sub>O เกิดได้ทั้งคู่`},
+ {t:4,q:`กำหนดข้อมูล (kJ/mol): พลังงานการเกิด MgO = −602, การระเหิดของ Mg = +148, IE<sub>1</sub> + IE<sub>2</sub> ของ Mg = +2188, ½ พลังงานพันธะ O<sub>2</sub> = +249, EA<sub>1</sub> + EA<sub>2</sub> ของ O = +703 พลังงานแลตทิซของ MgO มีค่าเท่าใด`,o:[`+3890 kJ/mol`,`−2484 kJ/mol`,`−4492 kJ/mol`,`−3890 kJ/mol`],a:3,
+  e:`−602 = 148 + 2188 + 249 + 703 + U = 3288 + U → U = −3890 kJ/mol (EA รวมของ O เป็นบวก เพราะ O<sup>−</sup> ต้องฝืนรับ e ตัวที่สอง)`},
+ {t:4,q:`สาร AB มีพลังงานแลตทิซ −800 kJ/mol พลังงานไฮเดรชันของ A<sup>+</sup> = −420 และของ B<sup>−</sup> = −360 kJ/mol เมื่อละลาย AB 0.5 mol ในน้ำ ข้อใดถูกต้อง`,o:[`คายความร้อน 10 kJ`,`ดูดความร้อน 10 kJ`,`ดูดความร้อน 20 kJ`,`คายความร้อน 390 kJ`],a:1,
+  e:`ต่อ 1 mol: แยกผลึก +800 + ไฮเดรชัน (−420 − 360) = +20 kJ → 0.5 mol = +10 kJ → ดูดความร้อน 10 kJ`},
+ {t:5,q:`${N(238,92,"U")} สลายตัวให้อนุภาคแอลฟา 3 ครั้ง และบีตา 2 ครั้ง นิวไคลด์สุดท้ายคือข้อใด`,o:[N(226,88,"Ra"),N(226,86,"Rn"),N(230,90,"Th"),N(226,90,"Th")],a:0,
+  e:`เลขมวล = 238 − 3×4 = 226 · เลขอะตอม = 92 − 3×2 + 2×1 = 88 → ${N(226,88,"Ra")}`},
+ {t:6,q:`ธาตุ X 1 อะตอมมีมวล 4.0 × 10<sup>−23</sup> g มวลอะตอมของ X ประมาณเท่าใด`,o:[`12`,`40`,`24`,`6.02`],a:2,
+  e:`มวล 1 mol = 4.0 × 10<sup>−23</sup> × 6.02 × 10<sup>23</sup> ≈ 24 g`},
+ {t:6,q:`สารประกอบ X<sub>2</sub>O<sub>3</sub> 16 g มีออกซิเจนอยู่ 4.8 g มวลอะตอมของ X เป็นเท่าใด`,o:[`27`,`52`,`112`,`56`],a:3,
+  e:`O = 4.8 ÷ 16 = 0.3 mol → X<sub>2</sub>O<sub>3</sub> = 0.1 mol → X = 0.2 mol · มวล X = 16 − 4.8 = 11.2 g → 11.2 ÷ 0.2 = 56`},
+ {t:6,q:`แก๊สผสมระหว่าง CH<sub>4</sub> กับ C<sub>2</sub>H<sub>6</sub> รวม 0.5 mol มีมวล 10.8 g แก๊ส CH<sub>4</sub> ในของผสมมีปริมาตรกี่ dm<sup>3</sup> ที่ STP`,o:[`4.48`,`6.72`,`8.96`,`11.2`],a:1,
+  e:`ให้ CH<sub>4</sub> = x mol, C<sub>2</sub>H<sub>6</sub> = 0.5 − x → 16x + 30(0.5 − x) = 10.8 → 15 − 14x = 10.8 → x = 0.3 mol → 0.3 × 22.4 = 6.72 dm<sup>3</sup>`},
+ {t:6,q:`(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> 0.2 mol มีจำนวนอะตอม<strong>ทั้งหมด</strong>กี่อะตอม`,o:[`1.806 × 10<sup>24</sup>`,`1.204 × 10<sup>23</sup>`,`9.03 × 10<sup>23</sup>`,`3.01 × 10<sup>24</sup>`],a:0,
+  e:`1 หน่วยสูตรมี N 2 + H 8 + S 1 + O 4 = 15 อะตอม → 0.2 × 15 = 3 mol → 3 × 6.02 × 10<sup>23</sup> = 1.806 × 10<sup>24</sup>`},
+ {t:6,q:`แก๊ส X มีความหนาแน่นเป็น 2 เท่าของแก๊ส O<sub>2</sub> ที่อุณหภูมิและความดันเดียวกัน แก๊ส X 0.25 mol มีมวลกี่กรัม`,o:[`8`,`32`,`16`,`64`],a:2,
+  e:`ที่ T, P เดียวกัน ความหนาแน่นแปรผันตามมวลโมเลกุล → M ของ X = 2 × 32 = 64 → 0.25 × 64 = 16 g`},
+ {t:7,q:`สารละลาย A: ยูเรีย (M = 60) 3 g ในน้ำ 100 g · สารละลาย B: กลูโคส (M = 180) 9 g ในน้ำ 200 g ข้อใดถูกต้อง`,o:[`A และ B เดือดที่อุณหภูมิเท่ากัน`,`B เดือดที่อุณหภูมิสูงกว่า A`,`A เดือดที่ 100.51 °C`,`A เดือดสูงกว่า B และ ΔT<sub>b</sub> ของ A เป็น 2 เท่าของ B`],a:3,
+  e:`A: 0.05 mol ÷ 0.1 kg = 0.5 m → ΔT<sub>b</sub> = 0.255 · B: 0.05 mol ÷ 0.2 kg = 0.25 m → ΔT<sub>b</sub> = 0.1275 → A สูงกว่าและเป็น 2 เท่า (โมลเท่ากัน แต่น้ำของ A น้อยกว่าครึ่ง)`},
+ {t:7,q:`ต้องละลายกลีเซอรอล (M = 92) กี่กรัมในน้ำ 500 g จึงจะได้สารละลายที่เดือดที่ 100.102 °C`,o:[`9.2`,`4.6`,`18.4`,`46`],a:0,
+  e:`m = 0.102 ÷ 0.51 = 0.2 mol/kg → mol = 0.2 × 0.5 = 0.1 → 0.1 × 92 = 9.2 g`},
+ {t:8,q:`แก๊ส X 50 cm<sup>3</sup> แพร่ผ่านรูเล็กในเวลา 30 วินาที ส่วนแก๊ส CH<sub>4</sub> 100 cm<sup>3</sup> แพร่ผ่านรูเดียวกันในเวลา 30 วินาที มวลโมเลกุลของ X เป็นเท่าใด`,o:[`32`,`64`,`128`,`4`],a:1,
+  e:`อัตรา = ปริมาตร ÷ เวลา → CH<sub>4</sub> เร็วกว่า X 2 เท่า → M ของ X = 16 × 2<sup>2</sup> = 64 (ระวัง: ปริมาตรไม่เท่ากัน ต้องเทียบเป็นอัตรา)`},
+ {t:8,q:`ภาชนะขนาด 4.1 dm<sup>3</sup> บรรจุ O<sub>2</sub> 3.2 g และ N<sub>2</sub> 2.8 g ที่ 127 °C ความดันรวมในภาชนะประมาณเท่าใด`,o:[`0.8 atm`,`3.2 atm`,`0.4 atm`,`1.6 atm`],a:3,
+  e:`n รวม = 0.1 + 0.1 = 0.2 mol, T = 400 K → P = 0.2 × 0.0821 × 400 ÷ 4.1 = 6.568 ÷ 4.1 ≈ 1.6 atm`},
+ {t:8,q:`แก๊สชนิดหนึ่ง 1.6 g มีปริมาตร 1.23 dm<sup>3</sup> ที่ 27 °C ความดัน 1 atm มวลโมเลกุลของแก๊สนี้เป็นเท่าใด`,o:[`16`,`32`,`44`,`64`],a:1,
+  e:`n = PV ÷ RT = 1.23 ÷ (0.0821 × 300) = 1.23 ÷ 24.63 ≈ 0.05 mol → M = 1.6 ÷ 0.05 = 32`},
+ {t:9,q:`ปฏิกิริยา A → 2B วัดความเข้มข้นของ A ได้ดังนี้ t = 0 s: 0.80, t = 20 s: 0.50, t = 40 s: 0.30 mol/dm<sup>3</sup> อัตราเฉลี่ยการเกิด B ในช่วง 0–40 s เป็นเท่าใด`,o:[`0.0125 mol/dm<sup>3</sup>·s`,`0.0075 mol/dm<sup>3</sup>·s`,`0.025 mol/dm<sup>3</sup>·s`,`0.015 mol/dm<sup>3</sup>·s`],a:2,
+  e:`อัตราการลดของ A = (0.80 − 0.30) ÷ 40 = 0.0125 → B มีเลขหน้า 2 เท่า → 0.025 mol/dm<sup>3</sup>·s`},
+ {t:9,q:`ปฏิกิริยาหนึ่งมี E<sub>a</sub> ไปข้างหน้า 80 kJ และ ΔH = −30 kJ เมื่อเติมตัวเร่งปฏิกิริยา E<sub>a</sub> ไปข้างหน้าลดเหลือ 50 kJ ขณะมีตัวเร่ง E<sub>a</sub> ของปฏิกิริยาย้อนกลับเป็นเท่าใด`,o:[`80 kJ`,`20 kJ`,`50 kJ`,`110 kJ`],a:0,
+  e:`ΔH ไม่เปลี่ยนเมื่อใส่ตัวเร่ง · E<sub>a</sub> ย้อนกลับ = E<sub>a</sub> ไปข้างหน้า − ΔH = 50 − (−30) = 80 kJ (เดิมไม่มีตัวเร่ง = 110 kJ)`},
+ {t:9,q:`ถ้าอุณหภูมิเพิ่มขึ้นทุก 10 °C อัตราการเกิดปฏิกิริยาเพิ่มเป็น 2 เท่า ปฏิกิริยาหนึ่งที่ 20 °C ใช้เวลา 80 วินาที ถ้าทำที่ 50 °C จะใช้เวลากี่วินาที`,o:[`20`,`40`,`26.7`,`10`],a:3,
+  e:`20 → 50 °C เพิ่ม 30 °C = 3 ช่วง → อัตราเพิ่ม 2<sup>3</sup> = 8 เท่า → เวลา = 80 ÷ 8 = 10 วินาที`}
+];
+
+/* อัตนัย: แต่ละช่องตรวจอัตโนมัติ */
+const SHAPES = ["เส้นตรง","มุมงอ","สามเหลี่ยมแบนราบ","ทรงสี่หน้า","พีระมิดฐานสามเหลี่ยม","พีระมิดคู่ฐานสามเหลี่ยม","ทรงกระดานหก","รูปตัว T","ทรงแปดหน้า","พีระมิดฐานสี่เหลี่ยม","สี่เหลี่ยมแบนราบ"];
+const POL = ["มีขั้ว","ไม่มีขั้ว"];
+const W = [
+ {title:`ข้อ 1 · การจัดเรียงอิเล็กตรอน`,pts:3,intro:`ธาตุ X อยู่ใน<strong>คาบ 4 หมู่ 6B</strong> ของตารางธาตุ`,
+  parts:[
+   {ask:`(ก) เลขอะตอมของ X`,type:"num",ans:24,pts:1},
+   {ask:`(ข) การจัดเรียงอิเล็กตรอนแบบย่อของ X`,type:"sel",opts:[`[Ar] 3d<sup>4</sup> 4s<sup>2</sup>`,`[Ar] 3d<sup>5</sup> 4s<sup>1</sup>`,`[Ar] 3d<sup>6</sup>`,`[Ar] 4s<sup>2</sup> 4p<sup>4</sup>`],ans:1,pts:1},
+   {ask:`(ค) ไอออน X<sup>3+</sup> มีอิเล็กตรอนเดี่ยวกี่ตัว`,type:"num",ans:3,pts:1}],
+  sol:`(ก) คาบ 4 หมู่ 6B → [Ar] + e ชั้นนอกรวม 6 ตัว (4s + 3d) → Z = 18 + 6 = <strong>24</strong> (Cr)<br>(ข) Cr เป็นข้อยกเว้น: ห้อง d ครึ่งพอดีเสถียรกว่า → <strong>[Ar] 3d<sup>5</sup> 4s<sup>1</sup></strong><br>(ค) X<sup>3+</sup> เอา 4s ออก 1 แล้ว 3d ออก 2 → [Ar] 3d<sup>3</sup> → อิเล็กตรอนเดี่ยว <strong>3 ตัว</strong>`},
+ {title:`ข้อ 2 · รูปร่างโมเลกุลและสภาพขั้ว`,pts:3,intro:`เติมจำนวนคู่โดดเดี่ยวของอะตอมกลาง รูปร่าง และสภาพขั้ว (สปีชีส์ละ 1 คะแนน ช่องละ ⅓)`,
+  table:[
+   {sp:`ClO<sub>3</sub><sup>−</sup>`,lp:1,shape:4,pol:0},
+   {sp:`I<sub>3</sub><sup>−</sup>`,lp:3,shape:0,pol:1},
+   {sp:`SF<sub>4</sub>`,lp:1,shape:6,pol:0}],
+  sol:`ClO<sub>3</sub><sup>−</sup>: (7 − 6 + 1) ÷ 2 = <strong>1</strong> → คู่พันธะ 3 คู่โดดเดี่ยว 1 → <strong>พีระมิดฐานสามเหลี่ยม มีขั้ว</strong><br>I<sub>3</sub><sup>−</sup>: (7 − 2 + 1) ÷ 2 = <strong>3</strong> → คู่พันธะ 2 คู่โดดเดี่ยว 3 → <strong>เส้นตรง ไม่มีขั้ว</strong> (คู่โดดเดี่ยว 3 คู่อยู่รอบแนวนอนสมมาตร)<br>SF<sub>4</sub>: (6 − 4) ÷ 2 = <strong>1</strong> → คู่พันธะ 4 คู่โดดเดี่ยว 1 → <strong>ทรงกระดานหก มีขั้ว</strong>`},
+ {title:`ข้อ 3 · โมล`,pts:2,intro:`Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> (M = 342) หนัก 34.2 g`,
+  parts:[
+   {ask:`(ก) มีไอออนทั้งหมด (Al<sup>3+</sup> และ SO<sub>4</sub><sup>2−</sup>) กี่โมล`,type:"num",ans:0.5,unit:"mol",pts:2/3},
+   {ask:`(ข) มีอะตอมออกซิเจนกี่อะตอม`,type:"num",ans:7.224e23,unit:"อะตอม",pts:2/3},
+   {ask:`(ค) ต้องใช้ Na<sub>2</sub>SO<sub>4</sub> (M = 142) กี่กรัม จึงจะมีไอออน SO<sub>4</sub><sup>2−</sup> เท่ากับใน (ก)`,type:"num",ans:42.6,unit:"g",pts:2/3}],
+  sol:`34.2 ÷ 342 = 0.1 mol<br>(ก) 1 หน่วยสูตรแตกเป็น 2 Al<sup>3+</sup> + 3 SO<sub>4</sub><sup>2−</sup> = 5 ไอออน → 0.1 × 5 = <strong>0.5 mol</strong><br>(ข) O = 4 × 3 = 12 อะตอมต่อหน่วยสูตร → 1.2 mol → 1.2 × 6.02 × 10<sup>23</sup> = <strong>7.224 × 10<sup>23</sup></strong><br>(ค) SO<sub>4</sub><sup>2−</sup> = 0.3 mol → ต้องใช้ Na<sub>2</sub>SO<sub>4</sub> 0.3 mol → 0.3 × 142 = <strong>42.6 g</strong>`},
+ {title:`ข้อ 4 · แก๊ส`,pts:2,intro:`แก๊ส X 0.60 g มีปริมาตร 0.492 dm<sup>3</sup> ที่ 27 °C ความดัน 1 atm`,
+  parts:[
+   {ask:`(ก) มวลโมเลกุลของ X`,type:"num",ans:30,unit:"g/mol",pts:1},
+   {ask:`(ข) X แพร่ได้เร็วกว่าแก๊ส Y (M = 120) กี่เท่า`,type:"num",ans:2,unit:"เท่า",pts:1}],
+  sol:`(ก) n = PV ÷ RT = 0.492 ÷ (0.0821 × 300) = 0.492 ÷ 24.63 ≈ 0.02 mol → M = 0.60 ÷ 0.02 = <strong>30 g/mol</strong><br>(ข) อัตรา X ÷ อัตรา Y = √(120 ÷ 30) = √4 = <strong>2 เท่า</strong>`},
+ {title:`ข้อ 5 · อัตราการเกิดปฏิกิริยาเคมี`,pts:2,intro:`Mg + 2HCl → MgCl<sub>2</sub> + H<sub>2</sub> &nbsp; ใช้ Mg 0.48 g ทำปฏิกิริยากับ HCl ที่มากเกินพอ Mg หมดในเวลา 2 นาที`,
+  parts:[
+   {ask:`(ก) อัตราเฉลี่ยการใช้ HCl`,type:"num",ans:0.02,unit:"mol/min",pts:1},
+   {ask:`(ข) อัตราเฉลี่ยการเกิด H<sub>2</sub> ที่ STP`,type:"num",ans:224,unit:"cm<sup>3</sup>/min",pts:1}],
+  sol:`Mg = 0.48 ÷ 24 = 0.02 mol → อัตราการใช้ Mg = 0.02 ÷ 2 = 0.01 mol/min<br>(ก) HCl เลขหน้า 2 → <strong>0.02 mol/min</strong><br>(ข) H<sub>2</sub> เลขหน้า 1 → 0.01 mol/min × 22 400 cm<sup>3</sup>/mol = <strong>224 cm<sup>3</sup>/min</strong>`}
+];
+
+const L = ["ก","ข","ค","ง"];
+const KEY = "chem-ว30235-mock-v2";
+let state = {ans:{}, w:{}, done:false, timeLeft:90*60};
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} };
+
+function parseNum(s){
+  if(s==null) return NaN;
+  s = String(s).replace(/,/g,"").replace(/\s+/g,"").replace(/−/g,"-");
+  const m = s.match(/^([-+]?\d*\.?\d+)(?:(?:[x×*]10\^?|e|E)([-+]?\d+))?$/i);
+  if(!m) return NaN;
+  return parseFloat(m[1]) * (m[2]!==undefined ? Math.pow(10, parseInt(m[2],10)) : 1);
+}
+const close = (v,a) => isFinite(v) && Math.abs(v-a) <= Math.abs(a)*0.02 + 1e-12;
+
+/* ---------- render MCQ ---------- */
+document.getElementById("qlist").innerHTML = Q.map((x,i)=>`
+ <div class="q" id="q${i}">
+  <div class="head"><div class="num">${i+1}</div><div class="text"><div class="topic">${TOPICS[x.t]}</div>${x.q}</div></div>
+  <div class="opts" role="radiogroup" aria-label="ข้อ ${i+1}">
+   ${x.o.map((o,j)=>`<label class="opt" data-o="${j}"><input type="radio" name="q${i}" value="${j}"><span class="l">${L[j]}</span><span>${o}</span></label>`).join("")}
+  </div>
+  <div class="explain"><b>เฉลย ${L[x.a]}</b> — ${x.e}</div>
+ </div>`).join("");
+document.getElementById("qlist").addEventListener("change", e=>{
+  if(state.done) return; state.ans[+e.target.name.slice(1)] = +e.target.value; save(); paint();
+});
+
+/* ---------- render written ---------- */
+const fieldId = (i,k) => `w${i}_${k}`;
+document.getElementById("wlist").innerHTML = W.map((w,i)=>{
+  let body = "";
+  if(w.parts){
+    body = w.parts.map((p,k)=>{
+      const id = fieldId(i,k);
+      const input = p.type==="num"
+        ? `<input type="text" inputmode="decimal" id="${id}" data-k="${id}" autocomplete="off" aria-label="คำตอบ ${p.ask.replace(/<[^>]+>/g,"")}">`
+        : `<select id="${id}" data-k="${id}"><option value="">— เลือก —</option>${p.opts.map((o,j)=>`<option value="${j}">${o.replace(/<sup>(.*?)<\/sup>/g,"^$1")}</option>`).join("")}</select>`;
+      return `<div class="part"><div class="ask">${p.ask}</div><div class="field" id="f_${id}">${input}${p.unit?`<span class="unit">${p.unit}</span>`:""}<span class="mark" id="m_${id}"></span></div></div>`;
+    }).join("");
+  } else {
+    body = `<table class="fill shape"><tr><th>สปีชีส์</th><th>คู่โดดเดี่ยว</th><th>รูปร่าง</th><th>สภาพขั้ว</th></tr>
+     ${w.table.map((r,k)=>{
+        const a=fieldId(i,k+"lp"), b=fieldId(i,k+"sh"), c=fieldId(i,k+"po");
+        return `<tr><td>${r.sp}</td>
+          <td><div class="field" id="f_${a}"><input type="text" inputmode="numeric" id="${a}" data-k="${a}" aria-label="คู่โดดเดี่ยว"></div></td>
+          <td><div class="field" id="f_${b}"><select id="${b}" data-k="${b}"><option value="">— เลือก —</option>${SHAPES.map((s,j)=>`<option value="${j}">${s}</option>`).join("")}</select></div></td>
+          <td><div class="field" id="f_${c}"><select id="${c}" data-k="${c}"><option value="">—</option>${POL.map((s,j)=>`<option value="${j}">${s}</option>`).join("")}</select></div></td></tr>`;
+     }).join("")}</table>`;
+  }
+  return `<div class="w" id="w${i}"><div class="t"><span>${w.title}</span><span>${w.pts} คะแนน <span class="wscore" id="ws${i}"></span></span></div>
+   <div class="b">${w.intro}${body}
+    <textarea data-k="work${i}" placeholder="เขียนวิธีทำ (ไม่บังคับ ไม่นำไปตรวจ)"></textarea>
+    <details class="sol" id="sol${i}"><summary>ดูเฉลยและวิธีทำ</summary><div class="in">${w.sol}</div></details>
+   </div></div>`;
+}).join("");
+
+document.querySelectorAll("#wlist [data-k]").forEach(el=>{
+  el.value = state.w[el.dataset.k] ?? "";
+  el.addEventListener("input", ()=>{ state.w[el.dataset.k] = el.value; save(); });
+  el.addEventListener("change", ()=>{ state.w[el.dataset.k] = el.value; save(); });
+});
+
+/* ---------- grading ---------- */
+function gradeWritten(){
+  return W.map((w,i)=>{
+    let got = 0, items = [];
+    if(w.parts){
+      w.parts.forEach((p,k)=>{
+        const id = fieldId(i,k), v = state.w[id];
+        const ok = p.type==="num" ? close(parseNum(v), p.ans) : (v!=="" && v!=null && +v===p.ans);
+        items.push([id,ok]); if(ok) got += p.pts;
+      });
+    } else {
+      w.table.forEach((r,k)=>{
+        const a=fieldId(i,k+"lp"), b=fieldId(i,k+"sh"), c=fieldId(i,k+"po");
+        const oa = parseNum(state.w[a])===r.lp, ob = state.w[b]!=="" && state.w[b]!=null && +state.w[b]===r.shape, oc = state.w[c]!=="" && state.w[c]!=null && +state.w[c]===r.pol;
+        items.push([a,oa],[b,ob],[c,oc]); got += (oa+ob+oc)/3;
+      });
+    }
+    return {got, items};
+  });
+}
+
+function paint(){
+  const done = state.done;
+  Q.forEach((x,i)=>{
+    const card = document.getElementById("q"+i);
+    card.classList.toggle("done",done);
+    card.classList.toggle("ok",done && state.ans[i]===x.a);
+    card.classList.toggle("no",done && state.ans[i]!==x.a);
+    card.querySelectorAll(".opt").forEach(el=>{
+      const j=+el.dataset.o, inp=el.querySelector("input");
+      inp.checked = state.ans[i]===j; inp.disabled = done;
+      el.classList.toggle("sel",state.ans[i]===j);
+      el.classList.toggle("right",done && j===x.a);
+      el.classList.toggle("wrong",done && state.ans[i]===j && j!==x.a);
+    });
+  });
+  const wg = gradeWritten();
+  wg.forEach((g,i)=>{
+    g.items.forEach(([id,ok])=>{
+      const f=document.getElementById("f_"+id), m=document.getElementById("m_"+id), inp=document.getElementById(id);
+      f.classList.toggle("ok",done&&ok); f.classList.toggle("no",done&&!ok);
+      if(m){ m.textContent = done ? (ok?"✓ ถูก":"✗ ผิด") : ""; m.className = "mark"+(done?(ok?" ok":" no"):""); }
+      inp.disabled = done;
+    });
+    document.getElementById("ws"+i).textContent = done ? `· ได้ ${fmt(g.got)}` : "";
+    document.getElementById("sol"+i).open = done;
+  });
+  const n = Object.keys(state.ans).length;
+  document.getElementById("progText").textContent = done ? "ส่งคำตอบแล้ว" : `ปรนัยตอบแล้ว ${n} / 25 ข้อ`;
+  document.getElementById("progBar").style.width = (n/25*100)+"%";
+  document.getElementById("submitBtn").style.display = done ? "none" : "";
+  document.getElementById("resetBtn").textContent = done ? "ทำใหม่อีกครั้ง" : "ล้างคำตอบทั้งหมด";
+  renderResult(wg);
+}
+const fmt = v => (Math.round(v*100)/100).toString();
+
+function renderResult(wg){
+  const box = document.getElementById("result");
+  if(!state.done){ box.classList.remove("show"); box.innerHTML=""; return; }
+  const right = Q.filter((x,i)=>state.ans[i]===x.a).length;
+  const mc = right*0.8, wr = wg.reduce((s,g)=>s+g.got,0);
+  const byT = TOPICS.map((name,t)=>{ const qs=Q.map((x,i)=>[x,i]).filter(([x])=>x.t===t); return {name,n:qs.length,r:qs.filter(([x,i])=>state.ans[i]===x.a).length,first:qs[0][1]}; });
+  const weak = byT.filter(b=>b.r<b.n).map(b=>b.name);
+  box.innerHTML = `
+   <div class="score">
+    <div><div class="big">${fmt(mc+wr)}<span> / 32 คะแนน</span></div></div>
+    <div style="color:var(--muted)">ปรนัย ${right}/25 ข้อ = ${fmt(mc)}/20 · อัตนัย ${fmt(wr)}/12</div>
+   </div>
+   <p style="margin:10px 0 0">${weak.length ? "ปรนัยควรทบทวน: <strong>"+weak.join(" · ")+"</strong>" : "ปรนัยถูกครบทุกหัวข้อ"}</p>
+   <table class="topics"><tr><th>หัวข้อ (ปรนัย)</th><th>ถูก</th><th style="width:30%"></th></tr>
+   ${byT.map(b=>`<tr><td><a href="#q${b.first}">${b.name}</a></td><td class="n">${b.r} / ${b.n}</td><td><div class="meter"><i style="width:${b.r/b.n*100}%;background:${b.r===b.n?'var(--ok)':b.r===0?'var(--bad)':'var(--amber)'}"></i></div></td></tr>`).join("")}
+   ${W.map((w,i)=>`<tr><td><a href="#w${i}">อัตนัย ${w.title.replace(/^ข้อ \d+ · /,"")}</a></td><td class="n">${fmt(wg[i].got)} / ${w.pts}</td><td><div class="meter"><i style="width:${wg[i].got/w.pts*100}%;background:${wg[i].got>=w.pts-1e-9?'var(--ok)':wg[i].got===0?'var(--bad)':'var(--amber)'}"></i></div></td></tr>`).join("")}
+   </table>
+   <p class="hint" style="margin:12px 0 0">เลื่อนขึ้นไปดูเฉลยใต้แต่ละข้อ ช่องอัตนัยสีเขียว = ถูก สีแดง = ผิด</p>`;
+  box.classList.add("show");
+}
+
+document.getElementById("submitBtn").onclick = ()=>{
+  const n = Object.keys(state.ans).length;
+  const blanks = [...document.querySelectorAll("#wlist input[type=text],#wlist select")].filter(el=>!el.value).length;
+  const msg = [n<25?`ปรนัยยังไม่ได้ตอบ ${25-n} ข้อ`:"", blanks?`อัตนัยยังว่าง ${blanks} ช่อง`:""].filter(Boolean).join(" และ ");
+  if(msg && !confirm(msg+" ต้องการส่งเลยหรือไม่")) return;
+  state.done = true; stopTimer(); save(); paint();
+  document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"});
+};
+document.getElementById("resetBtn").onclick = ()=>{
+  if(!confirm("ล้างคำตอบทั้งหมด (ปรนัยและอัตนัย) และเริ่มเวลาใหม่?")) return;
+  state = {ans:{}, w:{}, done:false, timeLeft:90*60}; stopTimer(); save();
+  document.querySelectorAll("#wlist [data-k]").forEach(el=>el.value="");
+  paint(); drawTime(); window.scrollTo({top:0,behavior:"smooth"});
+};
+
+/* ---------- timer ---------- */
+const tEl=document.getElementById("timer"), tBtn=document.getElementById("timerBtn");
+let tick=null, running=false;
+function drawTime(){
+  const s=Math.max(0,state.timeLeft);
+  tEl.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  tEl.classList.toggle("low",s<=600);
+  tBtn.textContent = running ? "หยุดเวลา" : (s<90*60 ? "จับเวลาต่อ" : "เริ่มจับเวลา");
+  tBtn.disabled = state.done || s===0;
+}
+function stopTimer(){ clearInterval(tick); tick=null; running=false; drawTime(); }
+tBtn.onclick=()=>{
+  if(running){ stopTimer(); save(); return; }
+  running=true; drawTime();
+  tick=setInterval(()=>{ state.timeLeft--; if(state.timeLeft%5===0) save(); drawTime();
+    if(state.timeLeft<=0){ stopTimer(); alert("หมดเวลา 90 นาทีแล้ว"); } },1000);
+};
+
+paint(); drawTime();
+</script>
+</body>
+</html>
